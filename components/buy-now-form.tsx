@@ -44,10 +44,17 @@ export function BuyNowForm({ product }: { product: CatalogProduct }) {
           address: form.get("address"),
         }),
       });
-      const result = await response.json() as { orderNumber?: string; error?: string };
+      const result = await response.json() as { orderNumber?: string; totalPayableBdt?: number; error?: string };
       if (!response.ok || !result.orderNumber) throw new Error(result.error ?? t("checkout.orderFailed"));
       setOrderNumber(result.orderNumber);
       setSent(true);
+      try {
+        if (typeof result.totalPayableBdt === "number" && Number.isFinite(result.totalPayableBdt)) {
+          window.fbq?.("track", "Purchase", { value: result.totalPayableBdt, currency: "BDT", content_type: "product", content_ids: [product.slug], num_items: quantity }, { eventID: result.orderNumber });
+        }
+      } catch {
+        // Tracking failures must not affect a confirmed order.
+      }
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : t("checkout.orderFailed"));
     } finally {
