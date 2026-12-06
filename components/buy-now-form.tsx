@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { CatalogProduct, formatBdt, sellingPriceBdt } from "@/lib/catalog";
 import Link from "next/link";
 import { bangladeshDistricts, bangladeshUpazilas } from "@/lib/bangladesh-locations";
@@ -18,11 +18,24 @@ export function BuyNowForm({ product }: { product: CatalogProduct }) {
   const [districtId, setDistrictId] = useState("");
   const [upazilaId, setUpazilaId] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const viewedProduct = useRef<string | null>(null);
   const outOfStock = product.stockQuantity === 0;
   const upazilas = useMemo(() => bangladeshUpazilas.filter((upazila) => upazila.districtId === districtId), [districtId]);
   const district = useMemo(() => bangladeshDistricts.find((item) => item.id === districtId), [districtId]);
   const salePrice = sellingPriceBdt(product);
   const pricing = useMemo(() => district ? calculateOrderPricing(salePrice, quantity, district.en) : undefined, [district, salePrice, quantity]);
+
+  useEffect(() => {
+    if (viewedProduct.current === product.slug) return;
+    window.fbq?.("track", "ViewContent", {
+      content_type: "product",
+      content_ids: [product.slug],
+      content_name: product.name,
+      value: salePrice,
+      currency: "BDT",
+    });
+    viewedProduct.current = product.slug;
+  }, [product.name, product.slug, salePrice]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -63,7 +76,7 @@ export function BuyNowForm({ product }: { product: CatalogProduct }) {
   }
 
   if (sent) return <div className="mt-8 border border-emerald-600 bg-emerald-50 p-5 text-sm leading-6 text-emerald-950"><b className="text-base text-emerald-700">{t("checkout.confirmed")}</b><p className="mt-1">Order no: <b>{orderNumber}</b>. {t("checkout.deliveryDetails")} {t("checkout.cashOnDelivery")}</p><Link href="/orders" className="mt-4 inline-block bg-[#09172e] px-4 py-3 text-xs font-bold tracking-[.1em] text-white">{t("checkout.viewOrder")}</Link></div>;
-  if (!open) return <div className="mt-8"><button type="button" disabled={outOfStock} onClick={() => setOpen(true)} className="bg-[#09172e] px-7 py-4 text-xs font-bold tracking-[.13em] text-white disabled:cursor-not-allowed disabled:bg-[#68758a]">{outOfStock ? t("common.outOfStock") : t("common.buyNow")}</button></div>;
+  if (!open) return <div className="mt-8"><button type="button" disabled={outOfStock} onClick={() => { window.fbq?.("track", "InitiateCheckout", { content_type: "product", content_ids: [product.slug], num_items: quantity, value: salePrice, currency: "BDT" }); setOpen(true); }} className="bg-[#09172e] px-7 py-4 text-xs font-bold tracking-[.13em] text-white disabled:cursor-not-allowed disabled:bg-[#68758a]">{outOfStock ? t("common.outOfStock") : t("common.buyNow")}</button></div>;
   return <form onSubmit={submit} className="mt-8 max-w-2xl border border-[#0b1830]/15 bg-[#fffdf8] p-5 sm:p-6">
     <p className="text-xs font-bold tracking-[.14em] text-[#b38b45]">{t("common.buyNow")} · {formatBdt(salePrice)}</p><h2 className="mt-2 text-xl font-bold">{t("checkout.deliveryDetails")}</h2><p className="mt-2 text-sm leading-6 text-[#40506b]">{t("checkout.deliveryDetails")} — {product.name}</p>
     <label className="mt-5 block text-sm font-semibold">{t("checkout.fullName")} <span className="text-red-700" aria-hidden="true">*</span><input required name="name" autoComplete="name" placeholder={t("checkout.namePlaceholder")} maxLength={100} className="mt-2 w-full border border-[#0b1830]/20 bg-white px-3 py-3 outline-none placeholder:text-[#68758a] focus:border-[#b38b45] focus:ring-2 focus:ring-[#b38b45]/20" /></label>
