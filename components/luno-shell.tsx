@@ -4,6 +4,7 @@ import { ProductSearch } from "@/components/product-search";
 import { TalbetalLogo } from "@/components/talbetal-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { T } from "@/components/localized-text";
+import { CartLink } from "@/components/cart-link";
 
 export function LunoShell({ title, eyebrow, children }: { title: ReactNode; eyebrow: ReactNode; children: ReactNode }) {
   return <main className="min-h-screen bg-[#f4f5f7] text-[#0b1830]">
@@ -12,7 +13,7 @@ export function LunoShell({ title, eyebrow, children }: { title: ReactNode; eyeb
       <div className="flex items-center justify-between">
       <TalbetalLogo />
       <div className="hidden gap-7 text-sm font-semibold md:flex"><Link href="/products"><T id="nav.shop" /></Link><Link href="/categories"><T id="nav.categories" /></Link><Link href="/about"><T id="nav.about" /></Link><Link href="/contact"><T id="nav.contact" /></Link></div>
-      <div className="flex items-center gap-2 text-sm font-semibold sm:gap-4"><LanguageSwitcher /><Link href="/account" className="hidden sm:inline"><T id="nav.account" /></Link><Link href="/cart" className="rounded-full border border-[#0b1830]/20 px-3 py-2 sm:px-4"><T id="nav.bag" /></Link></div>
+      <div className="flex items-center gap-2 text-sm font-semibold sm:gap-4"><LanguageSwitcher /><Link href="/account" className="hidden sm:inline"><T id="nav.account" /></Link><CartLink /></div>
       </div>
       <div className="flex justify-end"><ProductSearch /></div>
       <div className="mt-5 grid grid-cols-4 border-y border-[#0b1830]/10 py-3 text-center text-[10px] font-bold tracking-[.08em] md:hidden"><Link href="/products"><T id="nav.shop" /></Link><Link href="/categories"><T id="nav.categories" /></Link><Link href="/about"><T id="nav.about" /></Link><Link href="/contact"><T id="nav.contact" /></Link></div>
