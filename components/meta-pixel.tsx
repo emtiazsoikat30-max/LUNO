@@ -4,9 +4,9 @@ import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-// The production Talbetal data source created in Meta Events Manager.
+// The existing Talbetal data source selected in the logged-in Meta account.
 // An environment value can still override this for a separate deployment.
-const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1183134954189877";
+const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "2419577928857122";
 
 declare global {
   interface Window { fbq?: (...args: unknown[]) => void; }
