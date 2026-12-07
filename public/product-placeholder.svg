@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" role="img" aria-labelledby="title desc">
+  <title id="title">Product image unavailable</title>
+  <desc id="desc">A TALBETAL product image placeholder</desc>
+  <rect width="900" height="720" fill="#fffdf8"/>
+  <rect x="44" y="44" width="812" height="632" rx="8" fill="#f5f1e8" stroke="#d9ceb9" stroke-width="4"/>
+  <path d="M335 398l82-86 64 64 54-48 104 110H286l49-40z" fill="#b38b45" opacity=".8"/>
+  <circle cx="395" cy="278" r="35" fill="#b38b45" opacity=".8"/>
+  <text x="450" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#09172e">TALBETAL</text>
+  <text x="450" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" letter-spacing="1" fill="#68758a">PRODUCT IMAGE COMING SOON</text>
+</svg>
