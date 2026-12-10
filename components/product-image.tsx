@@ -13,9 +13,10 @@ type ProductImageProps = {
   sizes?: string;
   className?: string;
   priority?: boolean;
+  quality?: number;
 };
 
-export function ProductImage({ src, alt, width, height, sizes, className, priority }: ProductImageProps) {
+export function ProductImage({ src, alt, width, height, sizes, className, priority, quality }: ProductImageProps) {
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -25,5 +26,5 @@ export function ProductImage({ src, alt, width, height, sizes, className, priori
   }, [attempt, failed]);
   const imageSrc = !src?.trim() || (failed && attempt >= 2) ? fallbackImage : src;
 
-  return <Image key={`${src}-${attempt}`} src={imageSrc} alt={alt} width={width} height={height} sizes={sizes} className={className} priority={priority} onError={() => setFailed(true)} />;
+  return <Image key={`${src}-${attempt}`} src={imageSrc} alt={alt} width={width} height={height} sizes={sizes} quality={quality} className={`bg-[#f5f1e8] ${className ?? ""}`} priority={priority} onError={() => setFailed(true)} />;
 }

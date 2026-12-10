@@ -4,11 +4,13 @@ import { getCatalogProductImage } from "@/lib/store-db";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const imageCacheControl = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000";
+
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const image = await getCatalogProductImage(slug);
-  if (!image) return new NextResponse("Not found", { status: 404 });
+  if (!image) return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
   const match = image.match(/^data:(image\/(?:png|jpe?g|webp));base64,([\s\S]+)$/i);
-  if (!match) return NextResponse.redirect(new URL(image, "https://talbetal.vercel.app"), 307);
-  return new NextResponse(Buffer.from(match[2], "base64"), { headers: { "Content-Type": match[1], "Cache-Control": "public, max-age=31536000, immutable" } });
+  if (!match) return new NextResponse(null, { status: 307, headers: { "Location": new URL(image, "https://talbetal.vercel.app").toString(), "Cache-Control": imageCacheControl } });
+  return new NextResponse(Buffer.from(match[2], "base64"), { headers: { "Content-Type": match[1], "Cache-Control": imageCacheControl, "X-Content-Type-Options": "nosniff" } });
 }

@@ -9,6 +9,19 @@ export const metadata: Metadata = {
   title: "TALBETAL — Trends & Gadgets",
   description: "Trends, gadgets and everyday essentials from TALBETAL.",
   metadataBase: new URL("https://talbetal.vercel.app"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "TALBETAL",
+    title: "TALBETAL — Trends & Gadgets",
+    description: "Trends, gadgets and everyday essentials from TALBETAL.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary",
+    title: "TALBETAL — Trends & Gadgets",
+    description: "Trends, gadgets and everyday essentials from TALBETAL.",
+  },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },
