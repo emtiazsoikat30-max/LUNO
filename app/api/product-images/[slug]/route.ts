@@ -4,7 +4,8 @@ import { getCatalogProductImage } from "@/lib/store-db";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const imageCacheControl = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000";
+// Keep images CDN-cached for fast repeat visits, while allowing recent admin image edits to show promptly.
+const imageCacheControl = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
 
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
